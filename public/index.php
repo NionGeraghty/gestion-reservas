@@ -10,6 +10,8 @@ use App\Repositorio\EventoRepositorio;
 use App\Repositorio\ReservaRepositorio;
 use App\Servicio\ReservaServicio;
 use App\Validacion\ReservaValidator;
+use Twig\Environment;
+use Twig\Loader\FilesystemLoader;
 
 require __DIR__ . '/../vendor/autoload.php';
 
@@ -27,6 +29,9 @@ try{
     $dotenv->required(['DB_HOST', 'DB_PORT', 'DB_NAME', 'DB_USER', 'DB_PASS']);
 
     date_default_timezone_set('Europe/Madrid');
+
+    $loader = new FilesystemLoader(__DIR__ . '/../templates');
+    $twig = new Environment($loader);
 
     $bd = new BaseDatos(
         $_ENV['DB_HOST'],
@@ -55,6 +60,7 @@ try{
     $router->agregar("POST", '#^/api/reservas$#', function () use($apiController) {$apiController->crear();});
     $router->agregar("PATCH", '#^/api/reservas/(\d+)/estado$#', function (string $id) use($apiController) {$apiController->cambiarEstado($id);});
 
+    $router->agregar("GET", '#^/base$#', function () use($twig) {$render = $twig->render('base.twig', ['nombre'=>'<b>Ross</b>']); echo $render;});
 
     $router->despachar($metodo, $ruta);
 
