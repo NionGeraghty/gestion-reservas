@@ -5,6 +5,61 @@
 {% block contenido %}
     <h1>Reservas</h1>
 
+        <button type="button" id="abrir-crear">Nueva reserva</button>
+
+    <dialog id="dialogo-crear" aria-labelledby="titulo-crear">
+        <form id="form-crear" novalidate>
+            <h2 id="titulo-crear">Nueva reserva</h2>
+
+            <p id="error-crear" role="alert"></p>
+
+            <label>
+                Nombre del huésped
+                <input type="text" name="nombre_huesped" maxlength="100" required>
+                <span class="error-campo" data-error-de="nombre_huesped"></span>
+            </label>
+
+            <label>
+                Email
+                <input type="email" name="email_huesped" maxlength="254" required>
+                <span class="error-campo" data-error-de="email_huesped"></span>
+            </label>
+
+            <label>
+                Alojamiento
+                <input type="text" name="nombre_alojamiento" maxlength="150" required>
+                <span class="error-campo" data-error-de="nombre_alojamiento"></span>
+            </label>
+
+            <label>
+                Fecha de entrada
+                <input type="date" name="fecha_entrada" min="{{ 'now'|date('Y-m-d') }}" required>
+                <span class="error-campo" data-error-de="fecha_entrada"></span>
+            </label>
+
+            <label>
+                Fecha de salida
+                <input type="date" name="fecha_salida" required>
+                <span class="error-campo" data-error-de="fecha_salida"></span>
+            </label>
+
+            <label>
+                Importe (€)
+                <input type="number" name="importe" min="0" step="0.01" required>
+                <span class="error-campo" data-error-de="importe"></span>
+            </label>
+
+            <label>
+                Notas
+                <textarea name="notas" maxlength="1000"></textarea>
+                <span class="error-campo" data-error-de="notas"></span>
+            </label>
+
+            <button type="submit">Guardar</button>
+            <button type="button" id="cerrar-crear">Cancelar</button>
+        </form>
+    </dialog>
+
     <form id="filtros" method="get" action="/reservas">
         <label>
             Estado
@@ -86,4 +141,5 @@
 
 {% block scripts %}
     <script src="/js/lista.js"></script>
+    <script src="/js/crear.js"></script>
 {% endblock %}
