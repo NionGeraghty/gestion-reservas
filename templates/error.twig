@@ -1,0 +1,18 @@
+{% extends 'base.twig' %}
+
+{% block titulo %}Error {{ codigo }}{% endblock %}
+
+{% block contenido %}
+    <h1>{{ codigo == 404 ? 'Página no encontrada' : 'Algo ha ido mal' }}</h1>
+    <p>{{ mensaje }}</p>
+
+    {% if campos is not empty %}
+        <ul>
+            {% for campo, error in campos %}
+                <li>{{ error }}</li>
+            {% endfor %}
+        </ul>
+    {% endif %}
+
+    <p><a href="/reservas">← Volver al listado</a></p>
+{% endblock %}
