@@ -35,6 +35,8 @@
         <a href="/reservas">Limpiar</a>
     </form>
 
+    <div id="errores-filtros" role="alert" hidden></div>
+
     <table>
         <thead>
             <tr>
@@ -46,7 +48,7 @@
                 <th>Importe</th>
             </tr>
         </thead>
-        <tbody>
+        <tbody id="tabla-reservas">
             {% for reserva in reservas %}
                 <tr>
                     <td><a href="/reservas/{{ reserva.id }}">{{ reserva.nombre_huesped }}</a></td>
@@ -63,4 +65,25 @@
             {% endfor %}
         </tbody>
     </table>
+
+    <template id="fila-reserva">
+        <tr>
+            <td><a data-campo="enlace"></a></td>
+            <td data-campo="nombre_alojamiento"></td>
+            <td data-campo="fecha_entrada"></td>
+            <td data-campo="fecha_salida"></td>
+            <td data-campo="estado"></td>
+            <td data-campo="importe"></td>
+        </tr>
+    </template>
+
+    <template id="fila-vacia">
+        <tr>
+            <td colspan="6">No hay reservas que coincidan con los filtros.</td>
+        </tr>
+    </template>
+{% endblock %}
+
+{% block scripts %}
+    <script src="/js/lista.js"></script>
 {% endblock %}

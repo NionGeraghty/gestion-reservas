@@ -1,0 +1,71 @@
+const formulario = document.querySelector('#filtros');
+const tabla = document.querySelector('#tabla-reservas');
+const plantillaFila = document.querySelector('#fila-reserva');
+const plantillaVacia = document.querySelector('#fila-vacia');
+const cajaErrores = document.querySelector('#errores-filtros');
+
+function pintarReservas(reservas) {
+    tabla.replaceChildren();
+
+    if (reservas.length === 0) {
+        tabla.append(plantillaVacia.content.cloneNode(true));
+        return;
+    }
+
+    for (const reserva of reservas) {
+        const fila = plantillaFila.content.cloneNode(true);
+
+        const enlace = fila.querySelector('[data-campo="enlace"]');
+        enlace.href = '/reservas/' + reserva.id;
+        enlace.textContent = reserva.nombre_huesped;
+
+        fila.querySelector('[data-campo="nombre_alojamiento"]').textContent = reserva.nombre_alojamiento;
+        fila.querySelector('[data-campo="fecha_entrada"]').textContent = reserva.fecha_entrada;
+        fila.querySelector('[data-campo="fecha_salida"]').textContent = reserva.fecha_salida;
+        fila.querySelector('[data-campo="estado"]').textContent = reserva.estado;
+        fila.querySelector('[data-campo="importe"]').textContent = reserva.importe + ' €';
+
+        tabla.append(fila);
+    }
+}
+
+function mostrarErrores(datos) {
+    const mensajes = datos.campos ? Object.values(datos.campos) : [datos.error];
+
+    const lista = document.createElement('ul');
+    for (const mensaje of mensajes) {
+        const elemento = document.createElement('li');
+        elemento.textContent = mensaje;
+        lista.append(elemento);
+    }
+
+    cajaErrores.replaceChildren(lista);
+    cajaErrores.hidden = false;
+}
+
+function ocultarErrores() {
+    cajaErrores.replaceChildren();
+    cajaErrores.hidden = true;
+}
+
+formulario.addEventListener('submit', async (event) => {
+    event.preventDefault();
+
+    const params = new URLSearchParams(new FormData(formulario));
+
+    try {
+        const respuesta = await fetch('/api/reservas?' + params);
+        const datos = await respuesta.json();
+
+        if (!respuesta.ok) {
+            mostrarErrores(datos);
+            return;
+        }
+
+        ocultarErrores();
+        pintarReservas(datos);
+        history.replaceState(null, '', '/reservas?' + params);
+    } catch (error) {
+        mostrarErrores({ error: 'No se ha podido conectar con el servidor.' });
+    }
+});
