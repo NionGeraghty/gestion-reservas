@@ -1,0 +1,44 @@
+{% extends 'base.twig' %}
+
+{% block titulo %}Reserva de {{ reserva.nombre_huesped }}{% endblock %}
+
+{% block contenido %}
+    <p><a href="/reservas">← Volver al listado</a></p>
+
+    <h1>Reserva de {{ reserva.nombre_huesped }}</h1>
+
+    <dl>
+        <dt>Email</dt>
+        <dd>{{ reserva.email_huesped }}</dd>
+
+        <dt>Alojamiento</dt>
+        <dd>{{ reserva.nombre_alojamiento }}</dd>
+
+        <dt>Entrada</dt>
+        <dd>{{ reserva.fecha_entrada }}</dd>
+
+        <dt>Salida</dt>
+        <dd>{{ reserva.fecha_salida }}</dd>
+
+        <dt>Estado</dt>
+        <dd>{{ reserva.estado }}</dd>
+
+        <dt>Importe</dt>
+        <dd>{{ reserva.importe }} €</dd>
+
+        {% if reserva.notas %}
+            <dt>Notas</dt>
+            <dd>{{ reserva.notas }}</dd>
+        {% endif %}
+
+        <dt>Creada</dt>
+        <dd>{{ reserva.fecha_creacion }}</dd>
+    </dl>
+
+    <h2>Historial</h2>
+    <ol>
+        {% for evento in reserva.eventos %}
+            <li>{{ evento.fecha_creacion }}: {{ evento.descripcion }}</li>
+        {% endfor %}
+    </ol>
+{% endblock %}

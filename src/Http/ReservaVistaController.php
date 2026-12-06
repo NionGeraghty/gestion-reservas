@@ -17,4 +17,11 @@ class ReservaVistaController
         $reservas = $this->servicio->listar($filtros);
         echo $this->twig->render('reservas/lista.twig', ['reservas'=> $reservas, 'filtros'=> $filtros]);
     }
+
+    public function obtener(string $id): void
+    {
+        $id = intval($id);
+        $reserva = $this->servicio->obtener($id);
+        echo $this->twig->render('reservas/detalle.twig', ['reserva'=> $reserva]);
+    }
 }

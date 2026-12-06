@@ -63,6 +63,8 @@ try{
     $router->agregar("PATCH", '#^/api/reservas/(\d+)/estado$#', function (string $id) use($apiController) {$apiController->cambiarEstado($id);});
 
     $router->agregar("GET", '#^/reservas$#', function () use($vistaController) {$vistaController->listar($_GET);});
+    $router->agregar("GET", '#^/reservas/(\d+)$#', function (string $id) use($vistaController) {$vistaController->obtener($id);});
+    
 
     $router->despachar($metodo, $ruta);
 
