@@ -103,6 +103,7 @@ class ReservaServicio
 
     public function listar(array $filtros): array
     {
+        $filtros = array_filter($filtros, fn($valor) => $valor !== '');
         $errores = $this->validator->validarFiltros($filtros);
         if($errores !== [])
             {

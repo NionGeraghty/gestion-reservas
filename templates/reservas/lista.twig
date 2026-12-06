@@ -5,6 +5,36 @@
 {% block contenido %}
     <h1>Reservas</h1>
 
+    <form id="filtros" method="get" action="/reservas">
+        <label>
+            Estado
+            <select name="estado">
+                <option value="">Todos</option>
+                {% for valor in ['pendiente', 'confirmada', 'cancelada'] %}
+                    <option value="{{ valor }}" {{ filtros.estado|default('') == valor ? 'selected' }}>{{ valor|capitalize }}</option>
+                {% endfor %}
+            </select>
+        </label>
+
+        <label>
+            Desde
+            <input type="date" name="desde" value="{{ filtros.desde|default('') }}">
+        </label>
+
+        <label>
+            Hasta
+            <input type="date" name="hasta" value="{{ filtros.hasta|default('') }}">
+        </label>
+
+        <label>
+            Huésped
+            <input type="search" name="nombre_huesped" value="{{ filtros.nombre_huesped|default('') }}" placeholder="Buscar por nombre">
+        </label>
+
+        <button type="submit">Filtrar</button>
+        <a href="/reservas">Limpiar</a>
+    </form>
+
     <table>
         <thead>
             <tr>
