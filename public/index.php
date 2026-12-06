@@ -5,6 +5,7 @@ use App\Excepcion\DatosNoValidos;
 use App\Excepcion\RecursoNoEncontrado;
 use App\Excepcion\TransicionNoPermitida;
 use App\Http\ReservaApiController;
+use App\Http\ReservaVistaController;
 use App\Http\Router;
 use App\Repositorio\EventoRepositorio;
 use App\Repositorio\ReservaRepositorio;
@@ -54,23 +55,24 @@ try{
 
     $router = new Router();
     $apiController = new ReservaApiController($servicio);
+    $vistaController = new ReservaVistaController($servicio, $twig);
 
     $router->agregar("GET", '#^/api/reservas$#', function () use($apiController) {$apiController->listar($_GET);});
     $router->agregar("GET", '#^/api/reservas/(\d+)$#', function (string $id) use($apiController) {$apiController->obtener($id);});
     $router->agregar("POST", '#^/api/reservas$#', function () use($apiController) {$apiController->crear();});
     $router->agregar("PATCH", '#^/api/reservas/(\d+)/estado$#', function (string $id) use($apiController) {$apiController->cambiarEstado($id);});
 
-    $router->agregar("GET", '#^/base$#', function () use($twig) {$render = $twig->render('base.twig', ['nombre'=>'<b>Ross</b>']); echo $render;});
+    $router->agregar("GET", '#^/reservas$#', function () use($vistaController) {$vistaController->listar($_GET);});
 
     $router->despachar($metodo, $ruta);
 
-    } catch (DatosNoValidos $e){
-        enviarJson(['error' => $e->getMessage(), 'campos' => $e->errores()], 400);
-    } catch (RecursoNoEncontrado $e){
-        enviarJson(['error' => $e->getMessage()],404);
-    } catch (TransicionNoPermitida $e){
-        enviarJson(['error' => $e->getMessage()], 409);
-    } catch (Throwable $e){
-        error_log((string) $e);
-        enviarJson(['error' => 'Ha ocurrido un error inesperado'], 500);
-    }
+} catch (DatosNoValidos $e){
+    enviarJson(['error' => $e->getMessage(), 'campos' => $e->errores()], 400);
+} catch (RecursoNoEncontrado $e){
+    enviarJson(['error' => $e->getMessage()],404);
+} catch (TransicionNoPermitida $e){
+    enviarJson(['error' => $e->getMessage()], 409);
+} catch (Throwable $e){
+    error_log((string) $e);
+    enviarJson(['error' => 'Ha ocurrido un error inesperado'], 500);
+}

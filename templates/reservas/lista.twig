@@ -1,0 +1,36 @@
+{% extends 'base.twig' %}
+
+{% block titulo %}Reservas{% endblock %}
+
+{% block contenido %}
+    <h1>Reservas</h1>
+
+    <table>
+        <thead>
+            <tr>
+                <th>Huésped</th>
+                <th>Alojamiento</th>
+                <th>Entrada</th>
+                <th>Salida</th>
+                <th>Estado</th>
+                <th>Importe</th>
+            </tr>
+        </thead>
+        <tbody>
+            {% for reserva in reservas %}
+                <tr>
+                    <td><a href="/reservas/{{ reserva.id }}">{{ reserva.nombre_huesped }}</a></td>
+                    <td>{{ reserva.nombre_alojamiento }}</td>
+                    <td>{{ reserva.fecha_entrada }}</td>
+                    <td>{{ reserva.fecha_salida }}</td>
+                    <td>{{ reserva.estado }}</td>
+                    <td>{{ reserva.importe }} €</td>
+                </tr>
+            {% else %}
+                <tr>
+                    <td colspan="6">No hay reservas que coincidan con los filtros.</td>
+                </tr>
+            {% endfor %}
+        </tbody>
+    </table>
+{% endblock %}
