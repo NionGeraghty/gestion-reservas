@@ -1,0 +1,68 @@
+const acciones = document.querySelector('#acciones');
+const idReserva = acciones.dataset.id;
+const estadoTexto = document.querySelector('#estado-reserva');
+const historial = document.querySelector('#historial');
+const plantillaEvento = document.querySelector('#item-evento');
+const errorAcciones = document.querySelector('#error-acciones');
+const botones = acciones.querySelectorAll('button[data-estado]');
+
+function actualizarBotones(estado) {
+    for (const boton of botones) {
+        const destino = boton.dataset.estado;
+        const permitido =
+            (estado === 'pendiente') ||
+            (estado === 'confirmada' && destino === 'cancelada');
+        boton.hidden = !permitido;
+    }
+}
+
+function pintarHistorial(eventos) {
+    historial.replaceChildren();
+    for (const evento of eventos) {
+        const item = plantillaEvento.content.cloneNode(true);
+        item.querySelector('li').textContent = evento.fecha_creacion + ': ' + evento.descripcion;
+        historial.append(item);
+    }
+}
+
+async function cambiarEstado(nuevoEstado) {
+    errorAcciones.textContent = '';
+
+    for (const boton of botones) {
+        boton.disabled = true;
+    }
+
+    try {
+        const respuesta = await fetch('/api/reservas/' + idReserva + '/estado', {
+            method: 'PATCH',
+            headers: { 'Content-Type': 'application/json' },
+            body: JSON.stringify({ estado: nuevoEstado }),
+        });
+        const datos = await respuesta.json();
+
+        if (!respuesta.ok) {
+            errorAcciones.textContent = datos.error;
+            return;
+        }
+
+        estadoTexto.textContent = datos.estado;
+        pintarHistorial(datos.eventos);
+        actualizarBotones(datos.estado);
+    } catch (error) {
+        errorAcciones.textContent = 'No se ha podido conectar con el servidor.';
+    } finally {
+        for (const boton of botones) {
+            boton.disabled = false;
+        }
+    }
+}
+
+for (const boton of botones) {
+    boton.addEventListener('click', () => {
+        const destino = boton.dataset.estado;
+        if (destino === 'cancelada' && !confirm('¿Seguro que quieres cancelar esta reserva?')) {
+            return;
+        }
+        cambiarEstado(destino);
+    });
+}

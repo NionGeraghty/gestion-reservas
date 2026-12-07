@@ -21,7 +21,7 @@
         <dd>{{ reserva.fecha_salida }}</dd>
 
         <dt>Estado</dt>
-        <dd>{{ reserva.estado }}</dd>
+        <dd id="estado-reserva">{{ reserva.estado }}</dd>
 
         <dt>Importe</dt>
         <dd>{{ reserva.importe }} €</dd>
@@ -35,10 +35,26 @@
         <dd>{{ reserva.fecha_creacion }}</dd>
     </dl>
 
+    <section id="acciones" data-id="{{ reserva.id }}">
+        <p id="error-acciones" role="alert"></p>
+        <button type="button" data-estado="confirmada"
+            {{ reserva.estado != 'pendiente' ? 'hidden' }}>Confirmar</button>
+        <button type="button" data-estado="cancelada"
+            {{ reserva.estado == 'cancelada' ? 'hidden' }}>Cancelar</button>
+    </section>
+
     <h2>Historial</h2>
-    <ol>
+    <ol id="historial">
         {% for evento in reserva.eventos %}
             <li>{{ evento.fecha_creacion }}: {{ evento.descripcion }}</li>
         {% endfor %}
     </ol>
+
+    <template id="item-evento">
+        <li></li>
+    </template>
+{% endblock %}
+
+{% block scripts %}
+    <script src="/js/detalle.js"></script>
 {% endblock %}
