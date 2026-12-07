@@ -5,7 +5,7 @@
 {% block contenido %}
     <h1>Reservas</h1>
 
-        <button type="button" id="abrir-crear">Nueva reserva</button>
+    <button type="button" id="abrir-crear">Nueva reserva</button>
 
     <dialog id="dialogo-crear" aria-labelledby="titulo-crear">
         <form id="form-crear" novalidate>
@@ -92,34 +92,36 @@
 
     <div id="errores-filtros" role="alert" hidden></div>
 
-    <table>
-        <thead>
-            <tr>
-                <th>Huésped</th>
-                <th>Alojamiento</th>
-                <th>Entrada</th>
-                <th>Salida</th>
-                <th>Estado</th>
-                <th>Importe</th>
-            </tr>
-        </thead>
-        <tbody id="tabla-reservas">
-            {% for reserva in reservas %}
+    <div class="tabla-contenedor">
+        <table>
+            <thead>
                 <tr>
-                    <td><a href="/reservas/{{ reserva.id }}">{{ reserva.nombre_huesped }}</a></td>
-                    <td>{{ reserva.nombre_alojamiento }}</td>
-                    <td>{{ reserva.fecha_entrada }}</td>
-                    <td>{{ reserva.fecha_salida }}</td>
-                    <td>{{ reserva.estado }}</td>
-                    <td>{{ reserva.importe }} €</td>
+                    <th>Huésped</th>
+                    <th>Alojamiento</th>
+                    <th>Entrada</th>
+                    <th>Salida</th>
+                    <th>Estado</th>
+                    <th>Importe</th>
                 </tr>
-            {% else %}
-                <tr>
-                    <td colspan="6">No hay reservas que coincidan con los filtros.</td>
-                </tr>
-            {% endfor %}
-        </tbody>
-    </table>
+            </thead>
+            <tbody id="tabla-reservas">
+                {% for reserva in reservas %}
+                    <tr>
+                        <td><a href="/reservas/{{ reserva.id }}">{{ reserva.nombre_huesped }}</a></td>
+                        <td>{{ reserva.nombre_alojamiento }}</td>
+                        <td>{{ reserva.fecha_entrada }}</td>
+                        <td>{{ reserva.fecha_salida }}</td>
+                        <td><span class="estado estado-{{ reserva.estado }}">{{ reserva.estado }}</span></td>
+                        <td>{{ reserva.importe }} €</td>
+                    </tr>
+                {% else %}
+                    <tr>
+                        <td colspan="6">No hay reservas que coincidan con los filtros.</td>
+                    </tr>
+                {% endfor %}
+            </tbody>
+        </table>
+    </div>
 
     <template id="fila-reserva">
         <tr>
@@ -127,7 +129,7 @@
             <td data-campo="nombre_alojamiento"></td>
             <td data-campo="fecha_entrada"></td>
             <td data-campo="fecha_salida"></td>
-            <td data-campo="estado"></td>
+            <td><span class="estado" data-campo="estado"></span></td>
             <td data-campo="importe"></td>
         </tr>
     </template>

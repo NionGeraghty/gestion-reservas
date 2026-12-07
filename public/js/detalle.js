@@ -46,6 +46,7 @@ async function cambiarEstado(nuevoEstado) {
         }
 
         estadoTexto.textContent = datos.estado;
+        estadoTexto.className = 'estado estado-' + datos.estado;
         pintarHistorial(datos.eventos);
         actualizarBotones(datos.estado);
     } catch (error) {

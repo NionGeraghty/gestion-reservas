@@ -22,7 +22,11 @@ function pintarReservas(reservas) {
         fila.querySelector('[data-campo="nombre_alojamiento"]').textContent = reserva.nombre_alojamiento;
         fila.querySelector('[data-campo="fecha_entrada"]').textContent = reserva.fecha_entrada;
         fila.querySelector('[data-campo="fecha_salida"]').textContent = reserva.fecha_salida;
-        fila.querySelector('[data-campo="estado"]').textContent = reserva.estado;
+
+        const estado = fila.querySelector('[data-campo="estado"]');
+        estado.textContent = reserva.estado;
+        estado.className = 'estado estado-' + reserva.estado;
+
         fila.querySelector('[data-campo="importe"]').textContent = reserva.importe + ' €';
 
         tabla.append(fila);

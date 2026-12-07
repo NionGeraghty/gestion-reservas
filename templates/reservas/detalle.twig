@@ -21,7 +21,7 @@
         <dd>{{ reserva.fecha_salida }}</dd>
 
         <dt>Estado</dt>
-        <dd id="estado-reserva">{{ reserva.estado }}</dd>
+        <dd><span id="estado-reserva" class="estado estado-{{ reserva.estado }}">{{ reserva.estado }}</span></dd>
 
         <dt>Importe</dt>
         <dd>{{ reserva.importe }} €</dd>

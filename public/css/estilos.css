@@ -1,0 +1,345 @@
+/* ===== Variables ===== */
+:root {
+    --color-texto: #1f2933;
+    --color-suave: #616e7c;
+    --color-fondo: #f5f7fa;
+    --color-superficie: #ffffff;
+    --color-borde: #d9e2ec;
+    --color-principal: #2563eb;
+    --color-principal-oscuro: #1d4ed8;
+    --color-error: #b91c1c;
+    --color-error-fondo: #fef2f2;
+
+    --pendiente-texto: #92400e;
+    --pendiente-fondo: #fef3c7;
+    --confirmada-texto: #166534;
+    --confirmada-fondo: #dcfce7;
+    --cancelada-texto: #475569;
+    --cancelada-fondo: #e2e8f0;
+
+    --radio: 6px;
+    --espacio: 1rem;
+}
+
+/* ===== Base ===== */
+*,
+*::before,
+*::after {
+    box-sizing: border-box;
+}
+
+body {
+    margin: 0;
+    font-family: system-ui, -apple-system, "Segoe UI", Roboto, sans-serif;
+    font-size: 1rem;
+    line-height: 1.5;
+    color: var(--color-texto);
+    background: var(--color-fondo);
+}
+
+main {
+    max-width: 1100px;
+    margin: 0 auto;
+    padding: calc(var(--espacio) * 2) var(--espacio);
+}
+
+h1 {
+    margin: 0 0 var(--espacio);
+    font-size: 1.75rem;
+}
+
+h2 {
+    margin: calc(var(--espacio) * 2) 0 var(--espacio);
+    font-size: 1.25rem;
+}
+
+a {
+    color: var(--color-principal);
+}
+
+a:hover {
+    color: var(--color-principal-oscuro);
+}
+
+/* ===== Cabecera ===== */
+header {
+    background: var(--color-superficie);
+    border-bottom: 1px solid var(--color-borde);
+    padding: var(--espacio);
+}
+
+header a {
+    display: block;
+    max-width: 1100px;
+    margin: 0 auto;
+    font-weight: 700;
+    font-size: 1.1rem;
+    color: var(--color-texto);
+    text-decoration: none;
+}
+
+/* ===== Botones ===== */
+button {
+    font: inherit;
+    padding: 0.5rem 1rem;
+    border: 1px solid var(--color-principal);
+    border-radius: var(--radio);
+    background: var(--color-principal);
+    color: #ffffff;
+    cursor: pointer;
+}
+
+button:hover {
+    background: var(--color-principal-oscuro);
+}
+
+button:disabled {
+    opacity: 0.6;
+    cursor: wait;
+}
+
+button[type="button"]:not([data-estado="confirmada"]):not(#abrir-crear) {
+    background: var(--color-superficie);
+    color: var(--color-texto);
+    border-color: var(--color-borde);
+}
+
+button[data-estado="cancelada"] {
+    background: var(--color-superficie);
+    color: var(--color-error);
+    border-color: var(--color-error);
+}
+
+button[data-estado="cancelada"]:hover {
+    background: var(--color-error-fondo);
+}
+
+:focus-visible {
+    outline: 3px solid var(--color-principal);
+    outline-offset: 2px;
+}
+
+/* ===== Formularios ===== */
+label {
+    display: flex;
+    flex-direction: column;
+    gap: 0.25rem;
+    font-size: 0.9rem;
+    font-weight: 600;
+}
+
+input,
+select,
+textarea {
+    font: inherit;
+    font-weight: 400;
+    padding: 0.45rem 0.6rem;
+    border: 1px solid var(--color-borde);
+    border-radius: var(--radio);
+    background: var(--color-superficie);
+    color: var(--color-texto);
+}
+
+textarea {
+    min-height: 5rem;
+    resize: vertical;
+}
+
+/* Filtros */
+#filtros {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: flex-end;
+    gap: var(--espacio);
+    margin-bottom: var(--espacio);
+    padding: var(--espacio);
+    background: var(--color-superficie);
+    border: 1px solid var(--color-borde);
+    border-radius: var(--radio);
+}
+
+#filtros a {
+    align-self: center;
+}
+
+#abrir-crear {
+    margin-bottom: var(--espacio);
+}
+
+/* ===== Errores ===== */
+#errores-filtros,
+#error-crear:not(:empty),
+#error-acciones:not(:empty) {
+    margin: 0 0 var(--espacio);
+    padding: 0.75rem var(--espacio);
+    color: var(--color-error);
+    background: var(--color-error-fondo);
+    border: 1px solid var(--color-error);
+    border-radius: var(--radio);
+}
+
+#errores-filtros ul {
+    margin: 0;
+    padding-left: 1.25rem;
+}
+
+.error-campo {
+    min-height: 1.2em;
+    font-size: 0.85rem;
+    font-weight: 400;
+    color: var(--color-error);
+}
+
+/* ===== Tabla ===== */
+.tabla-contenedor {
+    overflow-x: auto;
+    background: var(--color-superficie);
+    border: 1px solid var(--color-borde);
+    border-radius: var(--radio);
+}
+
+table {
+    width: 100%;
+    border-collapse: collapse;
+    min-width: 640px;
+}
+
+th,
+td {
+    padding: 0.65rem var(--espacio);
+    text-align: left;
+    border-bottom: 1px solid var(--color-borde);
+}
+
+th {
+    font-size: 0.85rem;
+    text-transform: uppercase;
+    letter-spacing: 0.03em;
+    color: var(--color-suave);
+    background: var(--color-fondo);
+}
+
+tbody tr:last-child td {
+    border-bottom: none;
+}
+
+tbody tr:hover {
+    background: var(--color-fondo);
+}
+
+/* ===== Etiquetas de estado ===== */
+.estado {
+    display: inline-block;
+    padding: 0.15rem 0.6rem;
+    border-radius: 999px;
+    font-size: 0.85rem;
+    font-weight: 600;
+    text-transform: capitalize;
+}
+
+.estado-pendiente {
+    color: var(--pendiente-texto);
+    background: var(--pendiente-fondo);
+}
+
+.estado-confirmada {
+    color: var(--confirmada-texto);
+    background: var(--confirmada-fondo);
+}
+
+.estado-cancelada {
+    color: var(--cancelada-texto);
+    background: var(--cancelada-fondo);
+}
+
+/* ===== Detalle ===== */
+dl {
+    display: grid;
+    grid-template-columns: max-content 1fr;
+    column-gap: 1.5rem;
+    margin: 0;
+    padding: var(--espacio);
+    background: var(--color-superficie);
+    border: 1px solid var(--color-borde);
+    border-radius: var(--radio);
+}
+
+dt {
+    font-weight: 600;
+    color: var(--color-suave);
+}
+
+dd {
+    margin: 0;
+}
+
+#acciones {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0.5rem;
+    margin-top: var(--espacio);
+}
+
+#acciones p {
+    flex-basis: 100%;
+}
+
+#historial {
+    padding-left: 1.25rem;
+}
+
+#historial li {
+    margin-bottom: 0.35rem;
+}
+
+/* ===== Diálogo ===== */
+dialog {
+    width: min(520px, calc(100% - 2rem));
+    padding: calc(var(--espacio) * 1.5);
+    border: none;
+    border-radius: var(--radio);
+    box-shadow: 0 10px 40px rgba(0, 0, 0, 0.25);
+}
+
+dialog::backdrop {
+    background: rgba(15, 23, 42, 0.5);
+}
+
+dialog h2 {
+    margin-top: 0;
+}
+
+#form-crear {
+    display: flex;
+    flex-direction: column;
+    gap: 0.75rem;
+}
+
+#form-crear button {
+    align-self: flex-start;
+}
+
+/* ===== Pantallas estrechas ===== */
+@media (max-width: 600px) {
+    main {
+        padding: var(--espacio);
+    }
+
+    h1 {
+        font-size: 1.4rem;
+    }
+
+    #filtros {
+        flex-direction: column;
+        align-items: stretch;
+    }
+
+    dl {
+        grid-template-columns: 1fr;
+        row-gap: 0.15rem;
+    }
+
+    dd {
+        margin-bottom: 0.6rem;
+    }
+}
