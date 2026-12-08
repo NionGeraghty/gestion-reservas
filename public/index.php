@@ -81,6 +81,7 @@ try {
     $router->agregar("PATCH", '#^/api/reservas/(\d+)/estado$#', function (string $id) use ($apiController) {$apiController->cambiarEstado($id);});
 
     // Páginas (HTML)
+    $router->agregar("GET", '#^/$#', function () {header('Location: /reservas', true, 302);});
     $router->agregar("GET", '#^/reservas$#', function () use ($vistaController) {$vistaController->listar($_GET);});
     $router->agregar("GET", '#^/reservas/(\d+)$#', function (string $id) use ($vistaController) {$vistaController->obtener($id);});
 

@@ -2,7 +2,7 @@
 
 Aplicación para gestionar reservas de alojamiento: una API REST en PHP nativo, vistas renderizadas en servidor con Twig e interfaz en JavaScript vanilla.
 
-**Demo:** _(añadir URL tras el despliegue)_
+**Demo:** [https://ross.alwaysdata.net/reservas](https://ross.alwaysdata.net/reservas)
 
 ## Funcionalidades
 
@@ -15,7 +15,7 @@ Aplicación para gestionar reservas de alojamiento: una API REST en PHP nativo, 
 ## Tecnologías
 
 - PHP 8.1+ sin framework (PDO, enums, tipos estrictos)
-- MySQL 8.0.16+ (necesario para que se apliquen las restricciones `CHECK`)
+- MySQL 8.0.16+ o MariaDB 10.2+ (necesario para que se apliquen las restricciones `CHECK`). La demo usa MariaDB 11.8
 - Twig 3 para las vistas
 - JavaScript vanilla, sin librerías
 - CSS propio, sin frameworks
@@ -38,7 +38,7 @@ CREATE USER 'reservas_app'@'localhost' IDENTIFIED BY 'una-contraseña-segura';
 GRANT SELECT, INSERT, UPDATE ON gestion_reservas.* TO 'reservas_app'@'localhost';
 ```
 
-Importar el esquema y los datos de ejemplo:
+Importar el esquema y los datos de ejemplo (las fechas son relativas al día de la importación, así que siempre hay estancias pasadas, actuales y futuras):
 
 ```bash
 mysql -u root -p gestion_reservas < database/schema.sql
@@ -59,7 +59,7 @@ php -S localhost:8000 -t public
 
 La aplicación queda disponible en `http://localhost:8000/reservas`.
 
-> En producción, la raíz del servidor web debe apuntar a la carpeta `public/`. Así, `.env`, `src/`, `vendor/` y el resto del proyecto nunca son accesibles desde el navegador.
+> En producción, la raíz del servidor web debe apuntar a la carpeta `public/`. Así, `.env`, `src/`, `vendor/` y el resto del proyecto nunca son accesibles desde el navegador. Con Apache, `public/.htaccess` envía a `index.php` toda petición que no corresponda a un fichero real. En producción conviene instalar sin dependencias de desarrollo: `composer install --no-dev --optimize-autoloader`.
 
 ## Tests
 
