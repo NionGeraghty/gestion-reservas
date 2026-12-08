@@ -109,10 +109,10 @@
                     <tr>
                         <td><a href="/reservas/{{ reserva.id }}">{{ reserva.nombre_huesped }}</a></td>
                         <td>{{ reserva.nombre_alojamiento }}</td>
-                        <td>{{ reserva.fecha_entrada }}</td>
-                        <td>{{ reserva.fecha_salida }}</td>
+                        <td>{{ reserva.fecha_entrada|date('d/m/Y') }}</td>
+                        <td>{{ reserva.fecha_salida|date('d/m/Y') }}</td>
                         <td><span class="estado estado-{{ reserva.estado }}">{{ reserva.estado }}</span></td>
-                        <td>{{ reserva.importe }} €</td>
+                        <td>{{ reserva.importe|number_format(2, ',', '.') }} €</td>
                     </tr>
                 {% else %}
                     <tr>

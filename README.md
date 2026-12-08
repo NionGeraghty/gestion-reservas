@@ -187,4 +187,3 @@ Un único manejador en `public/index.php` convierte cada excepción en la respue
 - Búsqueda por nombre más eficiente: `LIKE '%texto%'` no puede usar un índice normal; con muchos datos usaría un índice `FULLTEXT`.
 - Una versión del formulario de creación que funcione sin JavaScript.
 - Tablas de alojamientos y tarifas, para calcular el importe en el servidor.
-- Formatear fechas e importes para el usuario (`06/11/2026`, `180,00 €`).

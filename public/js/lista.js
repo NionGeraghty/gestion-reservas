@@ -4,6 +4,15 @@ const plantillaFila = document.querySelector('#fila-reserva');
 const plantillaVacia = document.querySelector('#fila-vacia');
 const cajaErrores = document.querySelector('#errores-filtros');
 
+function formatearFecha(fecha) {
+    return fecha.split('-').reverse().join('/');
+}
+
+function formatearImporte(importe) {
+    const [entero, decimales] = Number(importe).toFixed(2).split('.');
+    return entero.replace(/\B(?=(\d{3})+(?!\d))/g, '.') + ',' + decimales + ' €';
+}
+
 function pintarReservas(reservas) {
     tabla.replaceChildren();
 
@@ -20,14 +29,14 @@ function pintarReservas(reservas) {
         enlace.textContent = reserva.nombre_huesped;
 
         fila.querySelector('[data-campo="nombre_alojamiento"]').textContent = reserva.nombre_alojamiento;
-        fila.querySelector('[data-campo="fecha_entrada"]').textContent = reserva.fecha_entrada;
-        fila.querySelector('[data-campo="fecha_salida"]').textContent = reserva.fecha_salida;
+        fila.querySelector('[data-campo="fecha_entrada"]').textContent = formatearFecha(reserva.fecha_entrada);
+        fila.querySelector('[data-campo="fecha_salida"]').textContent = formatearFecha(reserva.fecha_salida);
 
         const estado = fila.querySelector('[data-campo="estado"]');
         estado.textContent = reserva.estado;
         estado.className = 'estado estado-' + reserva.estado;
 
-        fila.querySelector('[data-campo="importe"]').textContent = reserva.importe + ' €';
+        fila.querySelector('[data-campo="importe"]').textContent = formatearImporte(reserva.importe);
 
         tabla.append(fila);
     }

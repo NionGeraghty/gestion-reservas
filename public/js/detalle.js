@@ -6,6 +6,11 @@ const plantillaEvento = document.querySelector('#item-evento');
 const errorAcciones = document.querySelector('#error-acciones');
 const botones = acciones.querySelectorAll('button[data-estado]');
 
+function formatearFechaHora(fechaHora) {
+    const [fecha, hora] = fechaHora.split(' ');
+    return fecha.split('-').reverse().join('/') + ' ' + hora.slice(0, 5);
+}
+
 function actualizarBotones(estado) {
     for (const boton of botones) {
         const destino = boton.dataset.estado;
@@ -20,7 +25,7 @@ function pintarHistorial(eventos) {
     historial.replaceChildren();
     for (const evento of eventos) {
         const item = plantillaEvento.content.cloneNode(true);
-        item.querySelector('li').textContent = evento.fecha_creacion + ': ' + evento.descripcion;
+        item.querySelector('li').textContent = formatearFechaHora(evento.fecha_creacion) + ': ' + evento.descripcion;
         historial.append(item);
     }
 }
