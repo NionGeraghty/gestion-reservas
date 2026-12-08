@@ -113,6 +113,10 @@ tests/             Tests de PHPUnit
 
 ## Decisiones de diseño
 
+### Base de datos
+
+He elegido MySQL/MariaDB porque los datos son claramente relacionales: cada evento pertenece a una reserva, y esa relación se puede garantizar con una clave foránea. Además, el proyecto necesita transacciones (reserva + evento a la vez) y restricciones en la propia base de datos (`ENUM`, `CHECK`, `NOT NULL`), que son puntos fuertes de una base de datos relacional. Una base de datos documental como MongoDB encajaría peor: el historial y las reglas de integridad tendrían que mantenerse a mano en el código.
+
 ### Arquitectura
 
 - **Capas con una responsabilidad clara.** Los controladores traducen HTTP a llamadas al servicio; el servicio aplica las reglas de negocio; los repositorios contienen todo el SQL. Ningún controlador escribe SQL y ningún repositorio decide qué está permitido.
@@ -161,6 +165,19 @@ Un único manejador en `public/index.php` convierte cada excepción en la respue
 - **Mejora progresiva:** el formulario de filtros funciona sin JavaScript (recarga la página con los filtros en la URL). Con JavaScript, consulta la API y actualiza la tabla sin recargar, y actualiza la URL para que se pueda recargar o compartir.
 - **Una sola definición del HTML de cada fila:** las filas que pinta JavaScript se clonan de un `<template>` en la propia plantilla de Twig.
 - **Accesibilidad básica:** etiquetas en todos los campos, `role="alert"` en los mensajes de error, foco visible y `<dialog>` nativo para el formulario de creación.
+
+## Escalabilidad: 1000 reservas por hora
+
+1000 reservas por hora son unas 0,3 escrituras por segundo, una carga que el diseño actual soporta sin cambios: cada creación es una transacción corta de dos `INSERT`, y los filtros principales usan índices (`estado` y el par `fecha_entrada`, `fecha_salida`). Lo que cambiaría para que siga funcionando a medida que crecen los datos y el tráfico:
+
+- **Paginación del listado.** Con el tiempo la tabla acumulará cientos de miles de filas; el listado debe devolver páginas (`LIMIT` con paginación por cursor, por ejemplo por `id` o `fecha_entrada`) en lugar de todas las reservas.
+- **Cambios de estado concurrentes.** Si dos peticiones intentan cambiar la misma reserva a la vez, ambas podrían leer el estado anterior. Lo evitaría bloqueando la fila dentro de la transacción (`SELECT ... FOR UPDATE`) o con un `UPDATE ... WHERE id = ? AND estado = ?` que solo tenga éxito si el estado no ha cambiado.
+- **Búsqueda por nombre.** `LIKE '%texto%'` recorre toda la tabla; lo sustituiría por un índice `FULLTEXT` o un motor de búsqueda si el volumen lo justifica.
+- **Índices revisados con datos reales**, usando `EXPLAIN` sobre las consultas más frecuentes (por ejemplo, un índice compuesto `estado` + `fecha_entrada` si es la combinación de filtros más usada).
+- **Servidor de producción:** PHP-FPM con OPcache y conexiones persistentes a la base de datos.
+- **Separar lecturas y escrituras:** réplicas de lectura para el listado y la consulta, y caché de corta duración para listados repetidos.
+- **Protección de la API:** límite de peticiones por cliente, autenticación y registros/monitorización de errores y tiempos de respuesta.
+- **Si el historial creciera mucho,** archivar los eventos antiguos o mover a una cola el trabajo que no tenga que hacerse en la misma petición (notificaciones, informes).
 
 ## Qué haría con más tiempo
 
