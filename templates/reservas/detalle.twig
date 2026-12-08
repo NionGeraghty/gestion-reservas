@@ -37,6 +37,7 @@
 
     <section id="acciones" data-id="{{ reserva.id }}">
         <p id="error-acciones" role="alert"></p>
+        <p id="mensaje-acciones" class="mensaje-exito" role="status"></p>
         <button type="button" data-estado="confirmada"
             {{ reserva.estado != 'pendiente' ? 'hidden' }}>Confirmar</button>
         <button type="button" data-estado="cancelada"

@@ -136,7 +136,7 @@ He elegido MySQL/MariaDB porque los datos son claramente relacionales: cada even
 - **Consultas preparadas reales** en todas las consultas (`PDO::ATTR_EMULATE_PREPARES => false`): los datos del usuario viajan separados del SQL. El filtro dinámico del listado solo añade marcadores, nunca valores.
 - **Usuario de MySQL con privilegios mínimos:** la aplicación solo tiene `SELECT`, `INSERT` y `UPDATE`.
 - **Credenciales fuera del código**, en `.env` (ignorado por Git). `.env.example` sirve de plantilla.
-- **Escapado de la salida:** Twig escapa automáticamente; en JavaScript los datos se insertan siempre con `textContent`, nunca con `innerHTML`.
+- **Escapado de la salida:** Twig escapa automáticamente y no se usa `|raw` en ninguna plantilla; en JavaScript los datos se insertan siempre con `textContent`, nunca con `innerHTML`.
 - **El cliente no decide lo que corresponde al servidor:** una reserva nueva siempre empieza como `pendiente`, aunque la petición incluya otro estado.
 - **Errores internos sin detalles:** las excepciones inesperadas se registran en el log y el cliente solo recibe un mensaje genérico.
 
@@ -163,6 +163,9 @@ Un único manejador en `public/index.php` convierte cada excepción en la respue
 ### Frontend
 
 - **Mejora progresiva:** el formulario de filtros funciona sin JavaScript (recarga la página con los filtros en la URL). Con JavaScript, consulta la API y actualiza la tabla sin recargar, y actualiza la URL para que se pueda recargar o compartir.
+- **Validación en cliente y en servidor:** el formulario de creación comprueba los errores evidentes antes de enviar (campos obligatorios, formato del email y del importe, orden de las fechas) y los muestra en los mismos sitios que los errores del servidor. Es solo una ayuda para el usuario: el servidor vuelve a validarlo todo, porque la API puede llamarse sin pasar por el formulario.
+- **Avisos de estado:** "Cargando…" mientras se filtra, botones desactivados durante cada petición para evitar envíos dobles, y un mensaje de éxito tras crear o cambiar de estado una reserva.
+- **Formato para el usuario:** las fechas (`08/12/2026`) y los importes (`1.250,00 €`) se formatean en las plantillas con los filtros `date` y `number_format` de Twig, y con el mismo formato en las filas que pinta JavaScript. La API devuelve los valores sin formato (`2026-12-08`, `"1250.00"`), para que cualquier cliente pueda usarlos.
 - **Una sola definición del HTML de cada fila:** las filas que pinta JavaScript se clonan de un `<template>` en la propia plantilla de Twig.
 - **Accesibilidad básica:** etiquetas en todos los campos, `role="alert"` en los mensajes de error, foco visible y `<dialog>` nativo para el formulario de creación.
 

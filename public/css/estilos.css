@@ -319,6 +319,23 @@ dialog h2 {
     align-self: flex-start;
 }
 
+/* ===== Avisos ===== */
+#cargando {
+    margin: 0 0 var(--espacio);
+    color: var(--color-suave);
+    font-style: italic;
+}
+
+.mensaje-exito {
+    margin: 0;
+    color: var(--confirmada-texto);
+    font-weight: 600;
+}
+
+.mensaje-exito:empty {
+    display: none;
+}
+
 /* ===== Pantallas estrechas ===== */
 @media (max-width: 600px) {
     main {

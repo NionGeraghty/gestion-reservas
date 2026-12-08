@@ -31,6 +31,45 @@ function mostrarErroresCampos(campos) {
     }
 }
 
+function validarEnCliente(datos) {
+    const errores = {};
+    const hoy = new Date().toISOString().slice(0, 10);
+
+    if (!datos.nombre_huesped?.trim()) {
+        errores.nombre_huesped = 'El nombre es obligatorio';
+    }
+
+    if (!datos.email_huesped?.trim()) {
+        errores.email_huesped = 'El correo electrónico es obligatorio';
+    } else if (!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(datos.email_huesped.trim())) {
+        errores.email_huesped = 'El correo electrónico no es válido';
+    }
+
+    if (!datos.nombre_alojamiento?.trim()) {
+        errores.nombre_alojamiento = 'El alojamiento es obligatorio';
+    }
+
+    if (!datos.fecha_entrada) {
+        errores.fecha_entrada = 'La fecha de entrada es obligatoria';
+    } else if (datos.fecha_entrada < hoy) {
+        errores.fecha_entrada = 'La fecha de entrada no puede estar en el pasado';
+    }
+
+    if (!datos.fecha_salida) {
+        errores.fecha_salida = 'La fecha de salida es obligatoria';
+    } else if (datos.fecha_entrada && datos.fecha_salida <= datos.fecha_entrada) {
+        errores.fecha_salida = 'La fecha de salida tiene que ser después de la fecha de entrada';
+    }
+
+    if (!datos.importe) {
+        errores.importe = 'El importe es obligatorio';
+    } else if (!/^\d{1,8}(\.\d{1,2})?$/.test(datos.importe)) {
+        errores.importe = 'El importe no es válido';
+    }
+
+    return errores;
+}
+
 formCrear.addEventListener('submit', async (event) => {
     event.preventDefault();
     limpiarErrores();
@@ -40,7 +79,14 @@ formCrear.addEventListener('submit', async (event) => {
         delete datos.notas;
     }
 
+    const erroresCliente = validarEnCliente(datos);
+    if (Object.keys(erroresCliente).length > 0) {
+        mostrarErroresCampos(erroresCliente);
+        return;
+    }
+
     botonGuardar.disabled = true;
+    botonGuardar.textContent = 'Guardando…';
 
     try {
         const respuesta = await fetch('/api/reservas', {
@@ -51,7 +97,7 @@ formCrear.addEventListener('submit', async (event) => {
         const cuerpo = await respuesta.json();
 
         if (respuesta.status === 201) {
-            window.location.href = '/reservas/' + cuerpo.id;
+            window.location.href = '/reservas/' + cuerpo.id + '?creada=1';
             return;
         }
 
@@ -64,5 +110,6 @@ formCrear.addEventListener('submit', async (event) => {
         errorGeneral.textContent = 'No se ha podido conectar con el servidor.';
     } finally {
         botonGuardar.disabled = false;
+        botonGuardar.textContent = 'Guardar';
     }
 });

@@ -5,6 +5,7 @@ const historial = document.querySelector('#historial');
 const plantillaEvento = document.querySelector('#item-evento');
 const errorAcciones = document.querySelector('#error-acciones');
 const botones = acciones.querySelectorAll('button[data-estado]');
+const mensajeAcciones = document.querySelector('#mensaje-acciones');
 
 function formatearFechaHora(fechaHora) {
     const [fecha, hora] = fechaHora.split(' ');
@@ -32,6 +33,7 @@ function pintarHistorial(eventos) {
 
 async function cambiarEstado(nuevoEstado) {
     errorAcciones.textContent = '';
+    mensajeAcciones.textContent = 'Actualizando…';
 
     for (const boton of botones) {
         boton.disabled = true;
@@ -47,6 +49,7 @@ async function cambiarEstado(nuevoEstado) {
 
         if (!respuesta.ok) {
             errorAcciones.textContent = datos.error;
+            mensajeAcciones.textContent = '';
             return;
         }
 
@@ -54,8 +57,10 @@ async function cambiarEstado(nuevoEstado) {
         estadoTexto.className = 'estado estado-' + datos.estado;
         pintarHistorial(datos.eventos);
         actualizarBotones(datos.estado);
+        mensajeAcciones.textContent = 'Reserva ' + datos.estado + ' correctamente.';
     } catch (error) {
         errorAcciones.textContent = 'No se ha podido conectar con el servidor.';
+        mensajeAcciones.textContent = '';
     } finally {
         for (const boton of botones) {
             boton.disabled = false;
@@ -71,4 +76,10 @@ for (const boton of botones) {
         }
         cambiarEstado(destino);
     });
+}
+
+const parametros = new URLSearchParams(location.search);
+if (parametros.has('creada')) {
+    mensajeAcciones.textContent = 'Reserva creada correctamente.';
+    history.replaceState(null, '', location.pathname);
 }

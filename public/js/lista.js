@@ -3,6 +3,8 @@ const tabla = document.querySelector('#tabla-reservas');
 const plantillaFila = document.querySelector('#fila-reserva');
 const plantillaVacia = document.querySelector('#fila-vacia');
 const cajaErrores = document.querySelector('#errores-filtros');
+const avisoCargando = document.querySelector('#cargando');
+const botonFiltrar = formulario.querySelector('button[type="submit"]');
 
 function formatearFecha(fecha) {
     return fecha.split('-').reverse().join('/');
@@ -65,6 +67,8 @@ formulario.addEventListener('submit', async (event) => {
     event.preventDefault();
 
     const params = new URLSearchParams(new FormData(formulario));
+    avisoCargando.hidden = false;
+    botonFiltrar.disabled = true;
 
     try {
         const respuesta = await fetch('/api/reservas?' + params);
@@ -80,5 +84,8 @@ formulario.addEventListener('submit', async (event) => {
         history.replaceState(null, '', '/reservas?' + params);
     } catch (error) {
         mostrarErrores({ error: 'No se ha podido conectar con el servidor.' });
+    } finally {
+        avisoCargando.hidden = true;
+        botonFiltrar.disabled = false;
     }
 });
